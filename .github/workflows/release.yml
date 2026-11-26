@@ -1,10 +1,17 @@
 name: Release
 
-# Runs when you push a version tag, e.g. v2.0.1
+# Two ways to publish a release:
+#  1. Push a version tag, e.g. v2.0.1
+#  2. GitHub > Actions > Release > "Run workflow" and type the version (e.g. 2.0.1)
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (e.g. 2.0.1)"
+        required: true
 
 permissions:
   contents: write
@@ -15,20 +22,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Work out the version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+            VERSION="${VERSION#v}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "TAG=v${VERSION}" >> "$GITHUB_ENV"
+
       - name: Build addon zip
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
           mkdir -p build/AVRep
           cp AVRep_Forever.toc AVRep.lua build/AVRep/
-          # Stamp the tag version into the TOC
+          # Stamp the version into the TOC
           sed -i "s/^## Version:.*/## Version: ${VERSION}/" build/AVRep/AVRep_Forever.toc
           cd build
-          zip -r "../AVRep-${GITHUB_REF_NAME}.zip" AVRep
+          zip -r "../AVRep-${TAG}.zip" AVRep
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "AVRep-${GITHUB_REF_NAME}.zip" \
-            --title "AV REP ${GITHUB_REF_NAME}" \
+          gh release create "$TAG" "AVRep-${TAG}.zip" \
+            --target "$GITHUB_SHA" \
+            --title "AV REP ${TAG}" \
             --generate-notes
