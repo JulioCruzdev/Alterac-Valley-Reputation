@@ -40,13 +40,13 @@ jobs:
           # Stamp the version into the TOC
           sed -i "s/^## Version:.*/## Version: ${VERSION}/" build/AVRep/AVRep_Forever.toc
           cd build
-          zip -r "../AVRep-${TAG}.zip" AVRep
+          zip -r "../Alterac-Valley-Reputation-AV-REP-${TAG}.zip" AVRep
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$TAG" "AVRep-${TAG}.zip" \
+          gh release create "$TAG" "Alterac-Valley-Reputation-AV-REP-${TAG}.zip" \
             --target "$GITHUB_SHA" \
-            --title "AV REP ${TAG}" \
+            --title "Alterac Valley Reputation (AV REP) ${TAG}" \
             --generate-notes

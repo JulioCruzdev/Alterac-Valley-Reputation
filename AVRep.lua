@@ -26,7 +26,7 @@ local frame, line1, line2, line3, line4
 -- Utilities
 ---------------------------------------------------------------------------
 local function Print(msg)
-    print("|cff66bbffAV Rep:|r " .. msg)
+    print("|cff66bbffAV REP:|r " .. msg)
 end
 
 local function Comma(n)

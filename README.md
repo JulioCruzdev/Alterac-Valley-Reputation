@@ -56,4 +56,4 @@ Avg: 14:30 per AV - +980 rep - 4,055 rep/h (+349 honor) (4 AVs)
 
 ## Releasing (maintainers)
 
-Either push a tag (`git tag v2.0.1 && git push origin v2.0.1`) or go to **Actions → Release → Run workflow** and type the version. The workflow builds `AVRep-vX.Y.Z.zip` and publishes the GitHub release that WowUp picks up.
+Either push a tag (`git tag v2.0.1 && git push origin v2.0.1`) or go to **Actions → Release → Run workflow** and type the version. The workflow builds `Alterac-Valley-Reputation-AV-REP-vX.Y.Z.zip` and publishes the GitHub release that WowUp picks up.
