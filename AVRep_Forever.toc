@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Alterac Valley Reputation (AV REP)
+## Notes: Alterac Valley wins left to Exalted, rep per match and per hour, match length and honor.
+## Author: JulioCruzdev
+## Version: 2.0.0
+## SavedVariablesPerCharacter: AVRepDB, FrostwolfWinsDB
+
+AVRep.lua
